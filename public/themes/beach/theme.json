@@ -2,5 +2,9 @@
   "name": "Praia",
   "description": "Memórias inesquecíveis na praia.",
   "emoji": "🏖",
-  "defaultTitle": "Memórias da Praia"
+  "defaultTitle": "Memórias da Praia",
+  "colors": {
+    "textColor": "#4A4A4A",
+    "labelColor": "#74C69D"
+  }
 }

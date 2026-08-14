@@ -1,6 +1,11 @@
 import fs from "fs";
 import path from "path";
 import type { Theme } from "@/types";
+import {
+  discoverThemeIds,
+  getThemeDirectoryPath,
+  getThemePreviewUrl,
+} from "@/lib/themes/discover-themes";
 
 interface ThemeJson {
   name?: string;
@@ -16,7 +21,6 @@ function formatThemeId(id: string): string {
 function parseThemeFolder(themesDir: string, id: string): Theme {
   const themePath = path.join(themesDir, id);
   const jsonPath = path.join(themePath, "theme.json");
-  const coverPath = path.join(themePath, "cover-front.png");
 
   let name = formatThemeId(id);
   let description = `Álbum de Memórias com tema ${name}.`;
@@ -32,41 +36,29 @@ function parseThemeFolder(themesDir: string, id: string): Theme {
     if (json.defaultTitle) defaultTitle = json.defaultTitle;
   }
 
-  const coverUrl = fs.existsSync(coverPath)
-    ? `/themes/${id}/cover-front.png`
-    : null;
+  const coverUrl = getThemePreviewUrl(id);
 
   return { id, name, description, coverUrl, emoji, defaultTitle };
-}
-
-function getThemeIds(themesDir: string): string[] {
-  if (!fs.existsSync(themesDir)) {
-    return [];
-  }
-
-  return fs
-    .readdirSync(themesDir, { withFileTypes: true })
-    .filter((entry) => entry.isDirectory())
-    .filter((entry) =>
-      fs.existsSync(path.join(themesDir, entry.name, "theme.json")),
-    )
-    .map((entry) => entry.name);
 }
 
 export function getThemes(): Theme[] {
   const themesDir = path.join(process.cwd(), "public", "themes");
 
-  return getThemeIds(themesDir)
+  return discoverThemeIds()
     .map((id) => parseThemeFolder(themesDir, id))
     .sort((a, b) => a.name.localeCompare(b.name, "pt-BR"));
 }
 
 export function getThemeById(id: string): Theme | null {
   const themesDir = path.join(process.cwd(), "public", "themes");
-  const themePath = path.join(themesDir, id);
+  const themePath = getThemeDirectoryPath(id);
   const jsonPath = path.join(themePath, "theme.json");
 
   if (!fs.existsSync(jsonPath)) {
+    return null;
+  }
+
+  if (!discoverThemeIds().includes(id)) {
     return null;
   }
 

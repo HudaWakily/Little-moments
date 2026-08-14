@@ -1,0 +1,10 @@
+{
+  "name": "Festa Junina",
+  "description": "Memórias inesquecíveis na Festa Junina.",
+  "emoji": "🎉",
+  "defaultTitle": "Memórias da Festa Junina",
+  "colors": {
+    "textColor": "#4A4A4A",
+    "labelColor": "#E07A2F"
+  }
+}

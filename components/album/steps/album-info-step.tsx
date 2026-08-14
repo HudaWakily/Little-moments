@@ -37,6 +37,27 @@ export function AlbumInfoStep() {
       />
 
       <FormField
+        label="Local de nascimento"
+        placeholder="Ex.: Rio de Janeiro, RJ"
+        error={errors.birthPlace?.message}
+        {...register("birthPlace")}
+      />
+
+      <FormField
+        label="Idade atual"
+        placeholder="Ex.: 8 meses"
+        error={errors.currentAge?.message}
+        {...register("currentAge")}
+      />
+
+      <FormField
+        label="Nome da mãe"
+        placeholder="Ex.: Ana"
+        error={errors.motherName?.message}
+        {...register("motherName")}
+      />
+
+      <FormField
         label="Título do álbum"
         placeholder="Ex.: Memórias da Praia"
         error={errors.albumTitle?.message}

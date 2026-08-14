@@ -1,0 +1,27 @@
+{
+  "format": "A5",
+  "orientation": "portrait",
+  "infoPage": {
+    "enabled": true,
+    "fields": [
+      "childName",
+      "birthDate",
+      "birthPlace",
+      "currentAge",
+      "motherName"
+    ]
+  },
+  "photoPages": {
+    "photosPerPage": 3,
+    "margin": 10,
+    "gap": 2.5
+  },
+  "backCover": {
+    "showLogo": false,
+    "showBrandName": false
+  },
+  "stickers": {
+    "enabled": true,
+    "slotsPerPage": 6
+  }
+}

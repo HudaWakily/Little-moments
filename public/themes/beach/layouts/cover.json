@@ -1,0 +1,16 @@
+{
+  "photoFrame": {
+    "x": 20,
+    "y": 31,
+    "width": 60,
+    "height": 34,
+    "shape": "rounded-rectangle",
+    "borderRadius": 14
+  },
+  "childName": {
+    "x": 10,
+    "y": 68,
+    "width": 80,
+    "color": "#4A4A4A"
+  }
+}

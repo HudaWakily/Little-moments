@@ -1,0 +1,16 @@
+{
+  "photoFrame": {
+    "x": 22,
+    "y": 32,
+    "width": 56,
+    "height": 32,
+    "shape": "arch",
+    "borderRadius": 12
+  },
+  "childName": {
+    "x": 10,
+    "y": 65,
+    "width": 80,
+    "color": "#a33b1a"
+  }
+}

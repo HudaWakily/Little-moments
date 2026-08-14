@@ -7,8 +7,10 @@ import { PhotoCountBadge } from "@/components/album/photos/photo-count-badge";
 import { PhotoDropzone } from "@/components/album/photos/photo-dropzone";
 import { PhotoEmptyState } from "@/components/album/photos/photo-empty-state";
 import { PhotoGrid } from "@/components/album/photos/photo-grid";
+import { useAlbumSession } from "@/components/album/album-session-provider";
 import type { AlbumFormValues } from "@/lib/album/album-form-schema";
 import { PHOTO_UPLOAD } from "@/lib/album/photo-upload-config";
+import { shouldClearCoverPhoto } from "@/lib/album/cover-photo-selection";
 import {
   processPhotoFiles,
   revokePhotoPreview,
@@ -16,8 +18,10 @@ import {
 import type { AlbumPhoto } from "@/types";
 
 export function PhotoUploadStep() {
-  const { watch, setValue } = useFormContext<AlbumFormValues>();
+  const { watch, setValue, clearErrors } = useFormContext<AlbumFormValues>();
+  const { setCoverPhotoId } = useAlbumSession();
   const photos = watch("photos");
+  const coverPhotoId = watch("coverPhotoId");
   const [uploadErrors, setUploadErrors] = useState<string[]>([]);
 
   const isMaxReached = photos.length >= PHOTO_UPLOAD.maxFiles;
@@ -50,6 +54,12 @@ export function PhotoUploadStep() {
 
     if (photo) {
       revokePhotoPreview(photo);
+    }
+
+    if (shouldClearCoverPhoto(id, coverPhotoId)) {
+      setValue("coverPhotoId", "", { shouldDirty: true });
+      setCoverPhotoId(null);
+      clearErrors("coverPhotoId");
     }
 
     setValue(

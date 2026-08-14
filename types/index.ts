@@ -26,6 +26,7 @@ export interface AlbumFormData {
   birthDate: string;
   albumTitle: string;
   photos: AlbumPhoto[];
+  coverPhotoId: string;
 }
 
 export type AlbumFormErrors = Partial<Record<keyof AlbumFormData, string>>;
@@ -33,6 +34,7 @@ export type AlbumFormErrors = Partial<Record<keyof AlbumFormData, string>>;
 export const ALBUM_FORM_STEPS = [
   { id: 1, label: "Informações" },
   { id: 2, label: "Fotos" },
+  { id: 3, label: "Capa" },
 ] as const;
 
 export type AlbumFormStep = (typeof ALBUM_FORM_STEPS)[number]["id"];

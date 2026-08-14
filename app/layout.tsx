@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import { Nunito, Poppins } from "next/font/google";
+import { Nunito, Poppins, Sniglet } from "next/font/google";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
 import { SITE } from "@/lib/constants/site";
@@ -16,6 +16,13 @@ const poppins = Poppins({
   variable: "--font-poppins",
   subsets: ["latin"],
   weight: ["400", "500", "600"],
+  display: "swap",
+});
+
+const sniglet = Sniglet({
+  variable: "--font-canva-student",
+  subsets: ["latin"],
+  weight: "400",
   display: "swap",
 });
 
@@ -42,7 +49,7 @@ export default function RootLayout({
   return (
     <html
       lang={SITE.locale}
-      className={`${nunito.variable} ${poppins.variable} h-full antialiased`}
+      className={`${nunito.variable} ${poppins.variable} ${sniglet.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <Header />

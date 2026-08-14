@@ -15,6 +15,9 @@ export const albumFormSchema = z.object({
     .trim()
     .min(1, "O nome da criança é obrigatório."),
   birthDate: z.string().optional(),
+  birthPlace: z.string().optional(),
+  motherName: z.string().optional(),
+  currentAge: z.string().optional(),
   albumTitle: z
     .string()
     .trim()
@@ -22,15 +25,24 @@ export const albumFormSchema = z.object({
   photos: z
     .array(albumPhotoSchema)
     .max(PHOTO_UPLOAD.maxFiles, PHOTO_UPLOAD_MESSAGES.maxFilesReached),
+  coverPhotoId: z.string().optional(),
 });
 
 export const albumInfoStepSchema = albumFormSchema.pick({
   childName: true,
   birthDate: true,
+  birthPlace: true,
+  motherName: true,
+  currentAge: true,
   albumTitle: true,
 });
 
 export const albumPhotosStepSchema = albumFormSchema.pick({
+  photos: true,
+});
+
+export const coverSelectionStepSchema = albumFormSchema.pick({
+  coverPhotoId: true,
   photos: true,
 });
 
@@ -49,3 +61,26 @@ export const photoFileSchema = z
       ),
     PHOTO_UPLOAD_MESSAGES.invalidFormat("Arquivo"),
   );
+
+export function mapFormValuesToCreateAlbumInput(
+  values: Pick<
+    AlbumFormValues,
+    | "childName"
+    | "birthDate"
+    | "birthPlace"
+    | "motherName"
+    | "currentAge"
+    | "albumTitle"
+  >,
+  themeId: string,
+) {
+  return {
+    themeId,
+    albumTitle: values.albumTitle,
+    childName: values.childName,
+    birthDate: values.birthDate,
+    birthPlace: values.birthPlace,
+    motherName: values.motherName,
+    currentAge: values.currentAge,
+  };
+}
